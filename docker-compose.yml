@@ -18,6 +18,7 @@ services:
       retries: 10
 
   backend:
+    image: app-backend:1.0
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -34,6 +35,9 @@ services:
       - "8081:8080"
   frontend:
     image: app-frontend:1.0
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
     container_name: app-frontend
     restart: always
     depends_on:
